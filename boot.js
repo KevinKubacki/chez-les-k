@@ -13,7 +13,7 @@ var CK=(function(){
  if(!Object.keys(P).length)(C.prof||[]).forEach(function(q){P[q.id]={n:q.n,c:q.c,av:q.av,avm:q.avm||undefined,child:q.child||undefined,adm:q.adm||undefined,noapp:q.noapp||undefined}});
  if(!Object.keys(P).length)P={p1:{n:'Adulte 1',c:'#cfe6ff',av:0},p2:{n:'Adulte 2',c:'#ffe0c2',av:1}};
  var last=0;
- return{v:'V1.20',demo:demo,NS:NS,get:get,put:put,e64:e64,cfg:C,who:who,rev:base&&base.rev||0,base:B,q:who?get(NS+'q_'+who,{}):{},P:P,fam:C.fam||'',pinMsg:'',sv:'',
+ return{v:'V1.21',demo:demo,NS:NS,get:get,put:put,e64:e64,cfg:C,who:who,rev:base&&base.rev||0,base:B,q:who?get(NS+'q_'+who,{}):{},P:P,fam:C.fam||'',pinMsg:'',sv:'',
   today:D.getFullYear()+'-'+p2(D.getMonth()+1)+'-'+p2(D.getDate()),y:D.getFullYear(),m:D.getMonth()+1,d:D.getDate(),
   ref:(function(){var o={};Object.keys(B).forEach(function(k){if(k.slice(0,4)==='ref|')try{Object.assign(o,JSON.parse(B[k]))}catch(e){}});return o})(),
   id:function(){var n=Date.now()*8+Math.floor(Math.random()*8);if(n<=last)n=last+1;last=n;return n},
