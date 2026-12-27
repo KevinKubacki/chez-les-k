@@ -1,5 +1,5 @@
 /* Chez K : garde l'écran pour l'ouvrir sans réseau, prend la nouvelle version dès qu'il y en a une */
-const V='chezk-1.18',F=['./','index.html','boot.js','app.js'];
+const V='chezk-1.19',F=['./','index.html','boot.js','app.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('chezk-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
