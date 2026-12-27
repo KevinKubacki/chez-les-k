@@ -2371,8 +2371,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a^="g_"]')
 function render(){bdLink();const y=document.querySelector('.sheet')?.scrollTop||0;app.innerHTML=ckV(S.view)+sheet();hscroll();gInit();keepX();epMount();Z_net();document.title=APN();const s=document.querySelector('.sheet');if(s)s.scrollTop=y;N_sync()}
 
 const BR_h=BR.health=['Santé','v:sante'];
-const N_P={fami:['fa_'],essb:['esk'],inst:['ist'],finx:['fx_'],kid:['ktab','bc'],courses:['tab'],mdet:['mt'],fcr:['fcv'],fep:['epi'],fpw:['epw','epa'],fpb:['epw','epa','epv'],prb:['prw','prv'],aub:['fpw','auv'],asfi:['ac','ack'],gset:['gk'],car:['cv','vt'],ev:['xe','xt','xy','xb'],liste:['cur'],eres:['se'],agenda:['agv','agd']};
-const N_key=()=>{const v=S.view;return v+':'+(v==='kid'?kidId()+'.'+(S.ktab||'view'):v==='eres'||v==='kset'?kidId():v==='courses'?S.tab:v==='mdet'?S.mt:v==='fcr'?S.fcv:v==='fep'?S.epi:v==='fpw'?S.epw:v==='car'?S.cv:v==='asfi'?(S.ack||S.ac):v==='gset'?S.gk:v==='finx'?S.fx_:v==='ev'?S.xe+(S.xt==='bil'?'b':''):v==='liste'?S.cur:v==='inst'?S.ist:v==='fami'?S.fa_:v==='essb'?S.esk:'')};
+const N_P={fami:['fa_'],essb:['esk'],inst:['ist'],finx:['fx_'],kid:['ktab','bc'],courses:['tab'],mdet:['mt'],fcr:['fcv'],fep:['epi'],fpw:['epw','epa'],fpb:['epw','epa','epv'],prb:['prw','prv'],aub:['fpw','auv'],asfi:['ac','ack'],gset:['gk'],bte:['bt'],car:['cv','vt'],ev:['xe','xt','xy','xb'],liste:['cur'],eres:['se'],agenda:['agv','agd']};
+const N_key=()=>{const v=S.view;return v+':'+(v==='kid'?kidId()+'.'+(S.ktab||'view'):v==='eres'||v==='kset'?kidId():v==='courses'?S.tab:v==='mdet'?S.mt:v==='fcr'?S.fcv:v==='fep'?S.epi:v==='fpw'?S.epw:v==='car'?S.cv:v==='asfi'?(S.ack||S.ac):v==='gset'?S.gk:v==='bte'?S.bt:v==='finx'?S.fx_:v==='ev'?S.xe+(S.xt==='bil'?'b':''):v==='liste'?S.cur:v==='inst'?S.ist:v==='fami'?S.fa_:v==='essb'?S.esk:'')};
 let N_st=[],N_h=0,N_busy=0,N_ov=0,N_on=1;
 const N_snap=()=>({kid:kidId(),k:N_key(),v:S.view,y:0,p:Object.fromEntries((N_P[S.view]||[]).map(q=>[q,S[q]]))});
 const N_lay=()=>(S.sheet?1:0)+(S.ed&&S.view==='home'?1:0)+(document.getElementById('viewer')?1:0)+(document.getElementById('scan')?1:0)+(document.getElementById('fill')?1:0)+(document.getElementById('pick')?1:0)+(document.getElementById('split')?1:0);
@@ -2825,7 +2825,7 @@ function ckStart(){const has=CK.who&&Object.keys(CK.base).length;S.P={...CK.P};S
  S.kid='';const K=kids(),me_=P(S.who)?.child?S.who:K[0];if(me_){const o=S.kd?.[me_]||kidNew();KF.forEach(k=>S[k]=o[k]);if(S.kd)delete S.kd[me_];S.kid=me_}
  S.cv=S.veh[0]?.id||'';S.q.v=S.cv;ckDocs();ckSy();
  if(!has){CK.load='Récupération des données de la famille…';S.view='ckload';render();ckSync().then(()=>{if(CK.rev){location.reload()}else{CK.msg='Pas de réponse du script';render()}});return}
- ckReady=1;S.view=noAv(S.who)?'avnew':'home';render();if(!CK.demo){ckSync(1);ckLire();setInterval(ckLire,30000);setInterval(()=>{if(document.hidden)return;const w=S.view==='liste'?4000:25000;if(Date.now()-ckLast>w)ckSync()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(CK.today!==ckNow())return location.reload();ckSync(1);ckLire()}});addEventListener('online',()=>{ckSync(1);ckLire()});addEventListener('offline',()=>{S.off=1;ckNet()})}}
+ ckReady=1;S.view=noAv(S.who)?'avnew':'home';if(S.view!=='home'||!rsGo())render();if(!CK.demo){ckSync(1);ckLire();setInterval(ckLire,30000);setInterval(()=>{if(document.hidden)return;const w=S.view==='liste'?4000:25000;if(Date.now()-ckLast>w)ckSync()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(CK.today!==ckNow())return location.reload();ckSync(1);ckLire()}});addEventListener('online',()=>{ckSync(1);ckLire()});addEventListener('offline',()=>{S.off=1;ckNet()})}}
 const ckNow=()=>{const D=new Date;return D.getFullYear()+'-'+String(D.getMonth()+1).padStart(2,'0')+'-'+String(D.getDate()).padStart(2,'0')};
 function ckDemo(){S.view='toc';render()}
 /* ===== plusieurs chauffages : granulés (page historique) et les autres, notés avec t:'cha', h:la sorte ===== */
@@ -3664,5 +3664,13 @@ function tkAg(){if(CK.demo||!S.who||!S.tk||!S.ag)return 0;let n=0;const F=x=>[x.
  const L=S.ag.filter(q=>!(q.lt&&q.by===S.who&&!S.tk.some(x=>x.id===q.lt)));if(L.length!==S.ag.length){S.ag=L;n=1}return n}
 /* la date choisie : les agendas proposés s'affichent tout de suite */
 document.addEventListener('change',e=>{if(S.sheet==='t_e'&&e.target.dataset?.f==='d'&&+S.f.ag){S.f.d=e.target.value;setTimeout(render,0)}});
+
+/* ===== V1.23 : rafraîchir l'écran laisse sur la même page, à la même hauteur, avec le même chemin de retour. Appli vraiment fermée puis rouverte = accueil ===== */
+var RS_K='ck_rs',RS_P=['bt','cv','vt','gk','mt','my','mtab','tab','ktab','bc','epw','epa','epi','epv','cur','xe','xy','xt','xb','agv','agd','agw','fx_','fcv','ac','ack','vb','by','fy','prw','prv','auv','fpw','hk','lby','rb','pt','gm','gu','gx'],RS_N=['home','qui','pin','ckin','ckload','avnew','toc','inst','insh','incut','indep','essai','essb'];
+function rsPut(){try{if(CK.demo||!ckReady||!S.who||S.who!==CK.who)return;if(RS_N.includes(S.view))return sessionStorage.removeItem(RS_K);const L=N_st.slice(-12);if(!L.length)return;if(!S.sheet&&L.at(-1).k===N_key())L.at(-1).y=scrollY;const p={};RS_P.forEach(k=>{if(S[k]!==undefined)p[k]=S[k]});sessionStorage.setItem(RS_K,JSON.stringify({w:S.who,t:Date.now(),L,p}))}catch(e){}}
+function rsGo(){if(CK.demo)return false;let o;try{o=JSON.parse(sessionStorage.getItem(RS_K));sessionStorage.removeItem(RS_K)}catch(e){}if(!o||o.w!==S.who||Date.now()-o.t>864e5||!o.L?.length)return false;const e=o.L.at(-1);if(!V[e.v]||RS_N.includes(e.v))return false;const av={};
+ try{RS_P.forEach(k=>{av[k]=S[k]});if(e.kid&&P(e.kid))kidUse(e.kid);Object.assign(S,o.p,e.p);S.view=e.v;S.sheet=null;N_st=o.L;N_bk=1;render();N_bk=0;const y=e.y||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));return true}
+ catch(x){N_bk=0;N_st=[];Object.assign(S,av);S.view='home';return false}}
+addEventListener('pagehide',rsPut);document.addEventListener('visibilitychange',()=>{if(document.hidden)rsPut()});
 
 ckStart();
