@@ -4921,5 +4921,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a^="af_"]'
  if(a==='af_t'){const x=S.todo.find(x=>x.id===+v);if(x){x.ok=false;delete x.dq;if(x.td?.k)x.td.k=0;evTk();toast('Remis à faire')}}
  if(a==='af_b'){delete S.td[v];toast('Remis à faire')}
  render()});
+/* ===== V2.31 : pas de doublon avec le + du bandeau : un bouton de page qui ferait exactement la même chose n'est pas affiché. Sans + (certains profils enfants), il reste. ===== */
+const plA=()=>[...document.querySelectorAll('nav button[data-a],.nav button[data-a]')].find(b=>/^(Ajouter|Saisir|Nouve)/.test(b.getAttribute('aria-label')||b.innerText.trim()))?.dataset.a;
+{const r0=render;render=function(){const r=r0.apply(this,arguments),p=plA();if(p){const same=x=>x===p||p==='a_new'&&S.view==='agenda'&&S.agv!=='list'&&x==='a_new:'+S.agd;document.querySelectorAll('.pad button[data-a]').forEach(b=>{if(b.closest('.sheet,nav,.nav')||!same(b.dataset.a))return;const q=b.parentElement;b.remove();if(q&&!q.classList.contains('pad')&&!q.children.length&&!q.textContent.trim())q.remove()})}return r}}
 
 ckStart();
