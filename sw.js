@@ -1,5 +1,5 @@
 /* Chez K : garde l'écran pour l'ouvrir sans réseau, prend la nouvelle version dès qu'il y en a une */
-const V='chezk-2.39',F=['./','index.html','boot.js','app.js'];
+const V='chezk-2.40',F=['./','index.html','boot.js','app.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('chezk-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 /* document partagé depuis une autre appli : gardé sur le téléphone, l'appli demande où le ranger */
