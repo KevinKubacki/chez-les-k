@@ -118,7 +118,7 @@ let S={view:'qui',who:null,pin:'',tab:'tickets',ktab:'view',sheet:null,f:{},gw:'
  cv:'',vt:'log',vb:'all',mails:[],types:[['Entretien','#cdf0d3'],['Réparation','#ffd6d0'],['Pneus','#cfe6ff'],['Contrôle technique','#fff0b8'],['Autre','#eceaf3'],['Achat','#eceaf3']],exp:{all:1,ent:1,ind:1,rec:0,price:0},by:String(CK.y),fy:String(CK.y),hedit:'',q:{v:'',a:'',q:'',d:TODAY,w:'p1'},
  done:{},cal:{},nid:20,bc:'eq'};
 const NOW=TODAY.slice(0,7);
-const addM=(m,n)=>{let [y,mo]=m.split('-').map(Number);mo+=n;y+=Math.floor((mo-1)/12);mo=(mo-1)%12+1;return y+'-'+String(mo).padStart(2,'0')};
+const addM=(m,n)=>{let [y,mo]=m.split('-').map(Number);mo+=n;y+=Math.floor((mo-1)/12);mo=((mo-1)%12+12)%12+1;return y+'-'+String(mo).padStart(2,'0')};
 function occR(r){if(r.mode!=='rec')return[{r,m:r.d.slice(0,7),d:r.mode==='date'?r.d:'',k:r.id+':'+r.d.slice(0,7)}];const o=[];for(let m=r.d,n=0;m<=(r.end||(+NOW.slice(0,4)+2)+'-08')&&n<60;m=addM(m,+r.every||1),n++)o.push({r,m,d:'',k:r.id+':'+m});return o}
 const occ=()=>S.rules.flatMap(occR).sort((a,b)=>(a.d||a.m+'-31').localeCompare(b.d||b.m+'-31'));
 
@@ -2440,7 +2440,7 @@ function render(){bdLink();const y=document.querySelector('.sheet')?.scrollTop||
 const BR_h=BR.health=['Santé','v:sante'];
 const N_P={fami:['fa_'],essb:['esk'],inst:['ist'],finx:['fx_'],kid:['ktab','bc'],courses:['tab'],mdet:['mt'],fcr:['fcv'],fep:['epi'],fpw:['epw','epa'],fpb:['epw','epa','epv'],prb:['prw','prv'],aub:['fpw','auv'],asfi:['ac','ack'],gset:['gk'],bte:['bt'],car:['cv','vt'],ev:['xe','xt','xy','xb'],liste:['cur'],eres:['se'],agenda:['agv','agd'],sante:['k_g'],carn:['k_w','k_t','k_q'],fil:['k_o','k_f'],mut:['k_m','k_y'],sm:['k_sw','k_sa','k_sy','k_hy'],hdoc:['k_dw','k_dc','k_dy'],hag:['k_ap'],ordo:['k_so2'],bq:['bqt','bqg','bqy','bqk2','bqok']};
 const N_key=()=>{const v=S.view;return v+':'+(v==='kid'?kidId()+'.'+(S.ktab||'view')+'.'+(S.kc||'')+'.'+(S.kp||''):v==='eres'||v==='kset'?kidId():v==='courses'?S.tab:v==='mdet'?S.mt:v==='fcr'?S.fcv:v==='fep'?S.epi:v==='fpw'?S.epw:v==='car'?S.cv:v==='asfi'?(S.ack||S.ac):v==='gset'?S.gk:v==='bte'?S.bt:v==='fil'?S.k_o+'.'+S.k_f:v==='finx'?S.fx_:v==='ev'?S.xe+(S.xt==='bil'?'b':''):v==='liste'?S.cur:v==='inst'?S.ist:v==='fami'?S.fa_:v==='essb'?S.esk:'')};
-let N_st=[],N_h=0,N_busy=0,N_ov=0,N_on=1;
+let N_att=-1,N_at=0,N_st=[],N_h=0,N_busy=0,N_ov=0,N_on=1;
 const N_snap=()=>({kid:kidId(),k:N_key(),v:S.view,y:0,p:Object.fromEntries((N_P[S.view]||[]).map(q=>[q,S[q]]))});
 const N_lay=()=>(S.sheet?1:0)+(S.ed&&S.view==='home'?1:0)+(document.getElementById('viewer')?1:0)+(document.getElementById('scan')?1:0)+(document.getElementById('fill')?1:0)+(document.getElementById('pick')?1:0)+(document.getElementById('split')?1:0);
 let N_bk=0;function N_sync(){const n=N_snap();if(!N_bk&&N_st.length&&N_st.at(-1).k!==n.k&&!S.sheet)scrollTo(0,0);const root=['home','qui'].includes(S.view),i=N_st.findIndex(e=>e.k===n.k),ov=N_lay();
@@ -2448,7 +2448,7 @@ let N_bk=0;function N_sync(){const n=N_snap();if(!N_bk&&N_st.length&&N_st.at(-1)
  else if(!N_st.length)N_st=S.who?[{k:'home:',v:'home',y:0,p:{}},n]:[n];
  else N_st.push(n);
  N_ov=ov;N_hist()}
-function N_hist(){if(!N_on||N_busy)return;const L=N_st.length-1+N_ov;try{if(L>N_h)while(N_h<L)history.pushState({n:++N_h},'');else if(L<N_h){N_busy=1;const d=L-N_h;history.go(d);setTimeout(()=>{if(N_busy){N_busy=0;N_h=history.state?.n||0}},700)}}catch(e){N_on=0}}
+function N_hist(){if(!N_on||N_busy)return;const L=N_st.length-1+N_ov;try{if(L>N_h)while(N_h<L)history.pushState({n:++N_h},'');else if(L<N_h){N_busy=1;N_att=L;N_at=Date.now();const d=L-N_h;history.go(d);setTimeout(()=>{if(N_busy){N_busy=0;N_h=history.state?.n||0}},700)}}catch(e){N_on=0}}
 
 function N_back(){const pk=document.querySelector('#pick [data-pk]')||document.querySelector('#fill [data-f_="x"]')||document.querySelector('#split [data-p_="x"]');if(pk){pk.click();return true}if(xSel&&!S.sheet&&S.view==='ev'){xSel=null;render();return true}const sc=document.getElementById('scan');if(sc){const b=document.createElement('i');b.dataset.s='back';b.hidden=true;sc.append(b);b.click();b.remove();return true}const w=document.getElementById('viewer');if(w){w.querySelector('[data-v="x"]').click();return true}
  if(S.sheet){S.sheet=null;render();return true}
@@ -2473,7 +2473,7 @@ document.addEventListener('pointermove',e=>{if(!e.isPrimary)return;if(O_d){O_x=e
 document.addEventListener('contextmenu',e=>{if(S.view==='home'&&e.target.closest('.hgrid'))e.preventDefault()});
 document.addEventListener('click',e=>{if(S.view!=='home'){if(S.ed)S.ed=0;return}if(!S.ed)return;const end=e.target.closest('[data-a="o_end"]'),n=e.target.closest('nav');if(n){S.ed=0;return}e.stopImmediatePropagation();e.preventDefault();if(end||!e.target.closest('.tile')&&Date.now()-O_eat>350){S.ed=0;render()}},true);
 try{history.replaceState({n:0},'')}catch(e){N_on=0}
-addEventListener('popstate',e=>{const n=e.state?.n||0,was=N_h;N_h=n;if(N_busy){N_busy=0;return N_hist()}
+addEventListener('popstate',e=>{const n=e.state?.n||0,was=N_h;N_h=n;if(N_busy||N_att===n&&Date.now()-N_at<4000){N_busy=0;N_att=-1;return N_hist()}
  if(n<was){for(let k=was-n;k>0&&N_back();k--);}else N_hist()});
 addEventListener('scroll',()=>{if(!S.sheet&&N_st.length&&N_st.at(-1).k===N_key())N_st.at(-1).y=scrollY},{passive:true});
 document.addEventListener('click',e=>{if(e.target.closest('button[aria-label="Retour"]')&&N_st.length>1){e.stopImmediatePropagation();e.preventDefault();N_back()}},true);
